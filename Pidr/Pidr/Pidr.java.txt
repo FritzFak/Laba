@@ -1,0 +1,60 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.File;
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+
+public class Pidr {
+    public static void main(String[] args) {
+        // Создаем основной фрейм
+        JFrame frame = new JFrame("Вопрос");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(658, 677);
+        frame.setLayout(null); // Используем абсолютное расположение
+
+        // Загружаем изображение для фона
+        try {
+            BufferedImage backgroundImage = ImageIO.read(new File("C://Users//fakss//OneDrive//Desktop/photo_2024-10-12_21-48-31.jpg")); // Укажите путь к вашей картинке
+            JLabel backgroundLabel = new JLabel(new ImageIcon(backgroundImage));
+            backgroundLabel.setLayout(new FlowLayout());
+            backgroundLabel.setBounds(0, 0, 800, 600);
+            frame.setContentPane(backgroundLabel);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        // Создаем метку с текстом
+        JLabel questionLabel = new JLabel("Ты пидр?");
+        questionLabel.setForeground(Color.WHITE); // Установка цвета текста
+        questionLabel.setFont(new Font("Arial", Font.BOLD, 38));
+        questionLabel.setBounds(250, 90, 400, 80);
+        frame.add(questionLabel);
+
+        // Создаем кнопку "Да!"
+        JButton yesButton = new JButton("Да!");
+        yesButton.setBounds(220, 180, 100, 50);
+        yesButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                JOptionPane.showMessageDialog(frame, "Я так и знал, чамар пидорский!");
+            }
+        });
+        frame.add(yesButton);
+
+        // Создаем кнопку "Нет!"
+        JButton noButton = new JButton("Нет!");
+        noButton.setBounds(220, 180, 100, 50);
+        noButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                JOptionPane.showMessageDialog(frame, "Пидора ответ!!!");
+            }
+        });
+        frame.add(noButton);
+
+        // Устанавливаем фрейм видимым
+        frame.setVisible(true);
+    }
+}
